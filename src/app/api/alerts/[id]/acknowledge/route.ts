@@ -3,7 +3,8 @@ import { db } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, props: { params: Promise<{ id: string }> | { id: string } }) {
+  const params = await props.params;
   const { data, error } = await db()
     .from("alerts")
     .update({ acknowledged: true })

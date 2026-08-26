@@ -4,7 +4,8 @@ import { isValidPlate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> | { id: string } }) {
+  const params = await props.params;
   const body = await req.json().catch(() => ({}));
   const action = body.action as "accepted" | "corrected" | "rejected";
   const correctedPlate = (body.corrected_plate as string | undefined)?.trim().toUpperCase();

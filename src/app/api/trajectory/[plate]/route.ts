@@ -4,7 +4,8 @@ import { buildLegs, fuzzyMergedFrom } from "@/lib/analytics";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(_req: Request, { params }: { params: { plate: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ plate: string }> | { plate: string } }) {
+  const params = await props.params;
   const plate = decodeURIComponent(params.plate).toUpperCase();
   const supabase = db();
   const [{ data: sightings, error }, { data: cameras }, { data: links }, { data: watchEntry }] =
