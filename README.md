@@ -1,102 +1,154 @@
-# 🚨 TRACE-SIH — ANPR Command & Control Center
+# 🚔 TRACE-SIH — Next-Gen ANPR & Intelligent Traffic Surveillance Command Center
 
-**TRACE-SIH** (Automatic Number Plate Recognition & Traffic Intelligence Platform) is a modern, high-performance Command and Control web platform built for real-time vehicle surveillance, automated plate recognition review, hotspot analytics, and vehicle trajectory tracking.
+Welcome to **TRACE-SIH**, an enterprise-grade, full-stack Automatic Number Plate Recognition (ANPR) Command and Control Platform built for modern traffic surveillance, high-speed vehicle tracking, automated hot-listing, and real-time spatial analytics.
 
----
-
-## 🌟 Key Features
-
-- 🛰️ **Real-Time ANPR Feed & Live Map**: Dynamic GIS mapping using Leaflet to plot camera nodes, live vehicle sightings, and flagged watchlist detections.
-- 🎯 **Automated Watchlist Alerts**: Instant detection and alerting system for hot-listed, stolen, or flagged license plates.
-- 🗺️ **Vehicle Trajectory Tracking**: Chronological pathing and route reconstruction across multi-camera ANPR checkpoints.
-- 🔍 **Plate Search & Manual Review**: Forensic plate search, crop thumbnail review, and manual verification workspace for low-confidence reads.
-- 📊 **Traffic & Heatmap Analytics**: Travel time estimations, congestion analysis, peak-hour distributions, and hotspot heatmaps powered by Recharts.
-- 🖥️ **Camera & System Health Monitoring**: Operational status tracking, latency diagnostics, uptime metrics, and edge device health checks.
-- ⚡ **RESTful API Backend**: Scalable Next.js API routes with Supabase integration for persistent data logging and query handling.
+Designed specifically for Smart City infrastructures, law enforcement agencies, and highway authorities, TRACE-SIH transforms raw edge-camera detections into actionable intelligence through interactive map visualization, trajectory reconstruction, and instant security alerting.
 
 ---
 
-## 🛠️ Technology Stack
+## 📸 Key Platform Modules
 
-| Layer | Technology |
-| :--- | :--- |
-| **Framework** | [Next.js 14](https://nextjs.org/) (App Router, TypeScript) |
-| **Frontend UI** | React 18, TailwindCSS, PostCSS |
-| **Interactive Maps** | Leaflet, React-Leaflet |
-| **Data Visualization** | Recharts |
-| **Database & Auth** | Supabase (`@supabase/supabase-js`) |
-| **State & Fetching** | React Custom Hooks & Server API Routes |
+### 1. 🛰️ Central Command Dashboard (`/`)
+The primary operational hub designed for mission-critical monitoring:
+- **Interactive GIS Map**: Powered by Leaflet, displaying live positions of camera nodes, active alerts, and vehicle detection markers.
+- **Live ANPR Stream**: Real-time ticker showing plate numbers, confidence scores, camera locations, and detection timestamps.
+- **Top Metrics Overview**: Instant counters for total daily detections, active watchlist matches, network camera status, and average system latency.
+
+### 2. 🔍 Vehicle Trajectory Reconstruction (`/trajectory`)
+Forensic path tracking across distributed camera networks:
+- **Route Plotting**: Maps the chronological path of any vehicle across camera checkpoints with directional polylines.
+- **Time-Stamped Waypoints**: Detailed log of exact detection times, speeds, and camera locations to accurately estimate vehicle direction and velocity.
+
+### 3. 🚨 Real-Time Watchlist & Alert Center (`/alerts`)
+Automated threat detection and emergency notification workflow:
+- **Hotlist Matching**: Instant match alerts for stolen vehicles, wanted suspects, or flagged transport.
+- **Alert Triage & Resolution**: Allows operators to review, acknowledge, dismiss, or escalate high-priority security notifications.
+- **Custom Rule Engine**: Set up alerts by vehicle class, speed thresholds, or geo-fenced boundaries.
+
+### 4. 🔬 Manual Review Workspace (`/review`)
+Quality assurance tool for low-confidence or obstructed reads:
+- **Crop Inspection**: View zoomed-in license plate crops alongside full camera snapshots.
+- **Human-in-the-Loop Correction**: Easily edit and re-classify plate characters to maintain high dataset accuracy.
+
+### 5. 📊 Traffic & Heatmap Analytics (`/analytics`)
+Data-driven insights for urban planning and traffic management:
+- **Spatial Heatmaps**: Density mapping highlighting high-traffic corridors and congestion bottlenecks.
+- **Hourly Flow Charts**: Recharts-powered graphs comparing morning and evening peak traffic hours.
+- **Travel Time Estimations**: Calculate average travel times between specific highway checkpoints.
+
+### 6. 🖥️ Edge System & Camera Health (`/system`)
+Infrastructure diagnostics and hardware monitoring:
+- **Camera Network Grid**: Live operational state (`Online`, `Degraded`, `Offline`) across all edge devices.
+- **System Metrics**: Latency checks, frame drop rates, bandwidth usage, and hardware heartbeats.
 
 ---
 
-## 📁 Project Structure
+## 🏗️ Architecture & Technology Stack
+
+| Layer | Component | Description |
+| :--- | :--- | :--- |
+| **Frontend Framework** | Next.js 14 (App Router) | React Server Components & client-side interactive UI using TypeScript |
+| **Styling & UI** | Tailwind CSS + PostCSS | Custom glassmorphism dark-theme dashboard with responsive controls |
+| **Mapping Engine** | Leaflet & React-Leaflet | Dynamic vector maps, custom markers, heatmaps, and route polylines |
+| **Data Visualization** | Recharts | Smooth analytical graphs, traffic flow trends, and alert metrics |
+| **Database & API** | Supabase & Next.js API Routes | PostgreSQL database for sightings, watchlist storage, and REST API endpoints |
+
+---
+
+## 📁 Repository Structure
 
 ```text
 anpr-command-web/
-├── public/                 # Static assets, SVG icons, and mock snapshots
+├── public/                 # Static assets, camera icons, and mock datasets
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx        # Command Center Dashboard
-│   │   ├── review/         # Sightings & Manual Review Workspace
-│   │   ├── trajectory/     # Vehicle Trajectory & Route Reconstruction
-│   │   ├── alerts/         # Active Watchlist & Flagged Alerts
-│   │   ├── analytics/      # Traffic Analytics & Heatmap Reports
-│   │   ├── system/         # Camera Grid & System Health Monitoring
+│   │   ├── page.tsx        # Command Center Central Dashboard
+│   │   ├── alerts/         # Watchlist & Emergency Alert Interface
+│   │   ├── analytics/      # Traffic Analytics & Spatial Heatmaps
+│   │   ├── review/         # Manual Plate Verification Workspace
+│   │   ├── system/         # Infrastructure & Camera Health Dashboard
+│   │   ├── trajectory/     # Vehicle Trajectory Reconstruction Page
 │   │   └── api/            # Serverless API Endpoints
-│   │       ├── anpr/       # Ingest ANPR detection events
-│   │       ├── sightings/  # Query plate sightings with filter options
-│   │       ├── trajectory/ # Fetch historical route points for plate ID
-│   │       ├── watchlist/  # Manage target plate watchlist
-│   │       └── analytics/  # Heatmap, summary & travel-time aggregations
-│   ├── components/         # Reusable UI Components (MapView, TopBar, Sidebar, etc.)
-│   └── lib/                # Utilities, Supabase Client, Types, & Analytics Helpers
-├── tailwind.config.ts      # Tailwind CSS Theme & Styling Config
-└── package.json            # Project Dependencies & Scripts
+│   │       ├── alerts/     # Threat management & acknowledgment endpoints
+│   │       ├── analytics/  # Aggregated heatmap & summary metrics
+│   │       ├── anpr/       # Live detection ingest pipeline
+│   │       ├── cameras/    # Camera node status & metadata
+│   │       ├── health/     # System diagnostic health check
+│   │       ├── plates/     # Forensic license plate search engine
+│   │       ├── review/     # Manual crop review update endpoints
+│   │       ├── sightings/  # Sightings feed query & filtering API
+│   │       ├── trajectory/ # Vehicle path reconstruction algorithm
+│   │       └── watchlist/  # Hotlisted plate management
+│   ├── components/         # Modular UI Components (MapView, Sidebar, TopBar, etc.)
+│   └── lib/                # Database clients, analytical helpers, & TypeScript types
+├── tailwind.config.ts      # Tailwind UI Theme Customization
+└── package.json            # Project dependencies and script commands
 ```
 
 ---
 
-## 🚀 Quick Start Guide
+## ⚡ Quick Start & Development Setup
 
-### Prerequisites
+### 1. Prerequisites
+Ensure you have the following installed on your local machine:
+- **Node.js**: `v18.0.0` or higher
+- **npm**: `v9.0.0` or higher (or `yarn` / `pnpm`)
+- **Git**
 
-- **Node.js**: v18.x or higher
-- **npm** / **yarn** / **pnpm**
+### 2. Installation
+Clone the repository and install all required node modules:
 
-### Installation
+```bash
+git clone https://github.com/Komali0208/TRACE-SIH.git
+cd TRACE-SIH
+npm install
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Komali0208/TRACE-SIH.git
-   cd TRACE-SIH
-   ```
+### 3. Environment Setup
+Create a `.env.local` file in the root directory:
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-supabase-instance.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
 
-3. **Configure Environment Variables:**
-   Create a `.env.local` file in the root directory:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
+### 4. Running the Development Server
+Launch the application locally in development mode:
 
-4. **Run the Development Server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to access the TRACE-SIH Command Center.
 
 ---
 
-## ⚙️ Build & Deployment
+## 🔌 API Reference Guide
 
-To generate an optimized production bundle:
+### Detection Ingest & Query
+- `POST /api/anpr` — Receive incoming ANPR edge camera payloads.
+- `GET /api/sightings` — Query vehicle detection history with date and location filters.
+- `GET /api/plates/search` — Perform exact or fuzzy searches on plate numbers.
+
+### Surveillance & Intelligence
+- `GET /api/trajectory/[plate]` — Fetch ordered geospatial checkpoints for trajectory plotting.
+- `GET /api/watchlist` — Retrieve active hotlisted plates.
+- `POST /api/watchlist` — Add a new license plate to the security watchlist.
+
+### Analytics & Diagnostics
+- `GET /api/analytics/summary` — Retrieve system-wide statistical counts.
+- `GET /api/analytics/heatmap` — Obtain spatial density points for traffic flow.
+- `GET /api/cameras` — Check online status of all registered ANPR camera units.
+- `GET /api/health` — Returns system uptime and API status.
+
+---
+
+## 🛠️ Build & Production Deployment
+
+To compile and verify the production build locally:
 
 ```bash
-# Build the application
+# Build production bundle
 npm run build
 
 # Start production server
@@ -105,22 +157,16 @@ npm run start
 
 ---
 
-## 📡 API Reference
+## 🤝 Contributing & Guidelines
 
-| Endpoint | Method | Description |
-| :--- | :--- | :--- |
-| `/api/anpr` | `POST` | Ingest real-time plate recognition events |
-| `/api/sightings` | `GET` | Retrieve filtered vehicle sightings list |
-| `/api/plates/search` | `GET` | Search plate records by partial or exact match |
-| `/api/trajectory/[plate]` | `GET` | Fetch chronological location history for a plate |
-| `/api/watchlist` | `GET` / `POST` | Retrieve or add license plates to active watchlist |
-| `/api/analytics/summary` | `GET` | Aggregated traffic metrics and alert counters |
-| `/api/analytics/heatmap` | `GET` | Density coordinates for traffic mapping |
-| `/api/cameras` | `GET` | Live status of registered ANPR camera feeds |
-| `/api/health` | `GET` | Edge system health & diagnostic status |
+1. Fork the project repository.
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes (`git commit -m 'Add AmazingFeature'`).
+4. Push to the branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request on GitHub.
 
 ---
 
-## 📄 License
+## 📜 License
 
-Distributed under the MIT License. See `LICENSE` for details.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
