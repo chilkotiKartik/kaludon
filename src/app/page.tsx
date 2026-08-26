@@ -65,17 +65,9 @@ export default function CommandCentre() {
   const [summary, setSummary] = useState<any>(null);
   const [cursor, setCursor] = useState<number | null>(null);
   const [windowMin, setWindowMin] = useState(12);
+  // Tour disabled by default to keep dashboard clear and interactive
   const [showTour, setShowTour] = useState(false);
   const feedRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!localStorage.getItem("sentinel_tour_done")) setShowTour(true);
-  }, []);
-  function dismissTour() {
-    localStorage.setItem("sentinel_tour_done", "1");
-    setShowTour(false);
-  }
 
   useEffect(() => {
     if (mode === "live") {
