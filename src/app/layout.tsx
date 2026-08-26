@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-body bg-[var(--bg)] text-[var(--text)] min-h-screen">
         <DataModeProvider>
           <Sidebar />
-          <div className="pl-16 min-h-screen flex flex-col">
+          <div className="pl-60 min-h-screen flex flex-col">
             <TopBar />
             <main className="flex-1">{children}</main>
           </div>
